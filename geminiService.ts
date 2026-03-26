@@ -51,7 +51,7 @@ const SENSORS_TECH_INFO: Record<string, string> = {
 
 // Generate a learning situation using Gemini 3.1 Pro with retry logic
 export const generateLearningSituation = async (state: SelectionState): Promise<LearningSituation> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_API_KEY });
   const cycleData = CDA_DATA[state.cycle];
   
   const selectedCriteriaTexts = state.selectedCriteriaIds
